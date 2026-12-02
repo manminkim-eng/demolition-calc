@@ -16,10 +16,10 @@ chk('표시점이 이미지 안', not out, str(out[:5]))
 bad = [sid for sid, body in figs if len(re.findall(r'<li><b>', body)) != len(marks[sid]['marks'])]
 chk('범례 수 = 표시점 수', not bad, str(bad))
 c = lambda v: f'{int(v):,}'
-need = [c(ex[k]['s'][f]) for k in ('A', 'B') for f in ('labor', 'over', 'tech', 'sub', 'vat', 'total')]
+need = [c(ex[k]['s'][f]) for k in ('A', 'B', 'C') for f in ('labor', 'over', 'tech', 'sub', 'vat', 'total')]
 miss = [n for n in need if n not in h]
 chk('예제 수치가 본문에 있음', not miss, f'{len(need)}개 ' + str(miss))
-for k in ('A', 'B'):
+for k in ('A', 'B', 'C'):
     s = ex[k]['s']; over = s['labor'] * s['oR'] // 100; tech = (s['labor'] + over) * s['tR'] // 100
     sub = s['labor'] + over + tech + s['de'] + s['ins'] - s['neg']; vat = sub // 10; tot = (sub + vat) // 1000 * 1000
     chk(f'예제 {k} 재계산', (over, tech, sub, vat, tot) == (s['over'], s['tech'], s['sub'], s['vat'], s['total']), c(tot))
@@ -30,5 +30,7 @@ chk('앱 — 고시 번호 표기', app.count('국토교통부고시 제2022-446
 chk('앱 — 옛 표기 없음', not re.search(r'15m|유권해석|민간 표준|최상위|합법적|비상주 감리 현장|상단 탭에서|헤더의', app))
 chk('앱 — 매뉴얼 버튼', 'class="tb tb-manual"' in app and 'demolition-calc/manual/' in app)
 chk('앱 — 배치 기준 근거', '시행령 제23조의2' in app and '제30조제2항' in app and '시행규칙 제13조제4항' in app)
+chk('예제 C 직접인건비 = 감리원 합', ex['C']['s']['labor'] == sum(x['l'] for x in ex['C']['s']['sups']) and ex['C']['s']['n'] == 3)
+chk('앱 — 감리원 추가 · 배치 안내', 'id="supAddBtn"' in app and 'id="supGuide"' in app and 'id="grossArea"' in app)
 chk('앱 — 노임단가 5등급', all(str(v) in app for v in (467217, 373353, 310884, 295138, 235459)))
 sys.exit(0 if ok else 1)
