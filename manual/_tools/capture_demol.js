@@ -3,11 +3,11 @@
 const {chromium}=require(process.env.MM_PW||'playwright');const fs=require('fs');const path=require('path');const {setup,server}=require('./serve');
 const repo=path.resolve(process.argv[2]),out=path.resolve(process.argv[3]);fs.mkdirSync(out,{recursive:true});
 const VW=1440,VH=900,DSF=1.25,PORT=8893;
-/* 예제 A = 앱 초기값: 주감리 기술사/건축사 5일 · 보조감리 미투입 · 제경비 110% · 기술료 20% → 공급가액 5,886,933원 · 합계 6,475,000원
+/* 예제 A = 앱 초기값: 주감리 기술사/건축사 5일 · 보조감리 미투입 · 제경비 110% · 기술료 20% → 공급가액 5,936,426원 · 합계 6,530,000원
    예제 B = 연면적 3,000㎡ 이상(2명): 주감리 기술사/건축사 30일 · 보조감리 고급기술자 24일 · 115% · 30% · 직접경비 1,500,000 · 보험료 300,000 · NEGO 500,000 · 해체 허가 · 연면적 3,500㎡
    예제 C = 감리원 3명(v6.1.9 「＋ 감리원 추가」): 해체 허가 · 12,000㎡ · 기술사/건축사 60일 · 특급 60일 · 고급 45일 · 115% · 30% · 직접경비 3,000,000 · 보험료 500,000
    W = 배치 인원 부족 경고: 해체 허가 · 3,500㎡ · 주감리 1명 */
-const FREEZE=`(()=>{const T=new Date(2026,9,11,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;try{localStorage.clear()}catch(e){}})()`;
+const FREEZE=`(()=>{const T=new Date(2027,0,1,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;try{localStorage.clear()}catch(e){}})()`;
 const HELP=`window.__vis=e=>e&&e.getClientRects().length>0;
 window.__set=(id,v)=>{const e=document.getElementById(id);e.value=String(v);e.dispatchEvent(new Event(e.tagName==='SELECT'?'change':'input',{bubbles:true}));};
 window.__chk=(id,v)=>{const e=document.getElementById(id);if(e.checked!==v)e.click();};

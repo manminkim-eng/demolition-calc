@@ -32,5 +32,5 @@ chk('앱 — 매뉴얼 버튼', 'class="tb tb-manual"' in app and 'demolition-ca
 chk('앱 — 배치 기준 근거', '시행령 제23조의2' in app and '제30조제2항' in app and '시행규칙 제13조제4항' in app)
 chk('예제 C 직접인건비 = 감리원 합', ex['C']['s']['labor'] == sum(x['l'] for x in ex['C']['s']['sups']) and ex['C']['s']['n'] == 3)
 chk('앱 — 감리원 추가 · 배치 안내', 'id="supAddBtn"' in app and 'id="supGuide"' in app and 'id="grossArea"' in app)
-chk('앱 — 노임단가 5등급', all(str(v) in app for v in (467217, 373353, 310884, 295138, 235459)))
+chk('앱 — 노임단가 5등급', all(str(v) in app for v in (471145, 381699, 328473, 306329, 248933)))
 sys.exit(0 if ok else 1)
